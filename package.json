@@ -1,26 +1,28 @@
 {
-  "name": "meli-monitor-service",
-  "version": "1.0.0",
+  "name": "meli-monitor-oldscoins",
+  "version": "2.0.0",
   "private": true,
+  "description": "Mercado Libre product monitor and Oldscoins listing bridge",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
-  },
-  "dependencies": {
-    "axios": "^1.18.1",
-    "bottleneck": "^2.19.5",
-    "cheerio": "^1.2.0",
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.5.2",
-    "helmet": "^8.2.0",
-    "pg": "^8.16.3",
-    "pino": "^10.3.1",
-    "uuid": "^14.0.1",
-    "zod": "^4.4.3"
+    "start": "node app.js",
+    "check": "node -e \"for (const f of require('node:fs').readdirSync('.').filter(f=>f.endsWith('.js'))) require('node:child_process').execFileSync(process.execPath,['--check',f],{stdio:'inherit'})\"",
+    "test": "node tests.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "bottleneck": "^2.19.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.13.3",
+    "pino": "^9.6.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.25.76"
   }
 }
